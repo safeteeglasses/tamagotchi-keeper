@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Game Boy DMG palette -->
+  <rect width="64" height="64" fill="#c7d38c"/>
+  <g fill="#1f2f16" shape-rendering="crispEdges">
+    <!-- egg body -->
+    <rect x="22" y="16" width="20" height="24"/>
+    <!-- top bump -->
+    <rect x="26" y="12" width="12" height="4"/>
+    <!-- eyes -->
+    <rect x="28" y="24" width="2" height="2" fill="#0e160b"/>
+    <rect x="34" y="24" width="2" height="2" fill="#0e160b"/>
+    <!-- mouth -->
+    <rect x="30" y="28" width="6" height="2" fill="#0e160b"/>
+    <!-- feet -->
+    <rect x="24" y="40" width="6" height="4"/>
+    <rect x="34" y="40" width="6" height="4"/>
+  </g>
+</svg>

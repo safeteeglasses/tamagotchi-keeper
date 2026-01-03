@@ -1,0 +1,158 @@
+:root {
+  --gb-bg: #c7d38c; /* DMG screen background */
+  --gb-dark: #1f2f16; /* DMG dark pixels */
+  --gb-border: #7d8f4d; /* bezel */
+  --text: #0e160b;
+  --screen-width: 1200px;
+  --screen-height: 860px;
+}
+
+#root { max-width: 100%; margin: 0 auto; padding: 0; min-height: 100vh; }
+
+.gameboy { background: #2e2e2e; padding: 1rem; border-radius: 1rem; box-shadow: inset 0 0 0 4px var(--gb-border), 0 10px 30px rgba(0,0,0,.35); height: 100vh; display: grid; place-items: center; }
+.screen { position: relative; background: var(--gb-bg); border-radius: .5rem; overflow: hidden; border: 6px solid var(--gb-border); width: var(--screen-width); height: var(--screen-height); box-sizing: border-box; }
+.screen-inner { display: grid; grid-template-rows: 160px 1fr 96px 220px 56px; height: 100%; position: relative; }
+
+/* subtle dot matrix */
+.screen-inner { background-image: none; }
+.screen::after { content: none; }
+
+/* Morning light filter: subtle warm gradient at top, mornings only */
+.screen-inner.time-morning::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(255, 241, 200, 0.25) 0%, rgba(255, 241, 200, 0.12) 12%, rgba(0,0,0,0) 42%);
+  mix-blend-mode: screen;
+}
+
+/* Day transition fade overlay */
+.fade-overlay {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  opacity: 0;
+  animation: dayFade 6000ms ease-in-out forwards;
+  z-index: 999;
+  pointer-events: none;
+  will-change: opacity;
+  display: grid;
+  place-items: center;
+}
+/* Day label inside blackout overlay */
+.fade-day-label {
+  color: #fff;
+  font-weight: 800;
+  font-size: 3rem;
+  letter-spacing: 0.06em;
+  text-shadow: 0 2px 6px rgba(0,0,0,0.5);
+}
+@keyframes dayFade {
+  0% { opacity: 0; }
+  10% { opacity: 1; }   /* fade to black */
+  90% { opacity: 1; }   /* hold ~5s at black */
+  100% { opacity: 0; }  /* fade back in */
+}
+
+.hud { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; padding: .75rem; }
+.panel-title { color: var(--text); font-weight: 700; margin-bottom: .25rem; }
+
+.status { display: flex; flex-direction: column; gap: .4rem; }
+.stat { display: grid; grid-template-columns: 80px 1fr 36px; gap: .4rem; align-items: center; }
+.stat-label { color: var(--text); opacity: .75; }
+.bar { background: rgba(31,47,22,.25); height: .8rem; border: 1px solid var(--gb-dark); }
+.bar.high .fill { background: rgba(31,47,22,.9); }
+.bar.mid .fill { background: rgba(31,47,22,.7); }
+.bar.low .fill { background: rgba(31,47,22,.5); }
+.bar .fill { height: 100%; }
+.stat-value { text-align: right; color: var(--text); }
+
+.stage { position: relative; display: grid; grid-template-rows: 1fr; padding: .75rem; }
+.arena { display: grid; grid-template-columns: 1fr 1fr; align-items: end; }
+.arena-battle { position: relative; grid-template-columns: 1fr; height: 100%; }
+.arena-battle .slot { position: absolute; display: grid; height: 100%; justify-items: center; align-items: end; width: 50%; }
+.caretaker-slot { left: 8%; bottom: 0; }
+.pet-slot { right: 8%; top: 6%; }
+.base { width: 35%; height: 9%; border-radius: 50%; background: rgba(31,47,22,.25); border: 2px solid var(--gb-border); box-shadow: inset 0 0 0 1px var(--gb-dark); }
+.caretaker-slot .base { width: 32%; height: 9%; }
+.name-tag { position: absolute; padding: .1rem .4rem; border: 2px solid var(--gb-border); background: rgba(31,47,22,.2); color: var(--text); font-weight: 700; border-radius: .25rem; }
+.pet-slot .name-tag { top: 10%; right: 6%; }
+.caretaker-slot .name-tag { bottom: 10%; left: 6%; }
+.caretaker-slot .sprite { position: absolute; bottom: 0; left: 50%; height: 85%; width: auto; max-width: 100%; transform: translateX(-50%) scaleX(-1); }
+.pet-slot .sprite { position: absolute; top: 2%; bottom: auto; left: 50%; height: 35%; width: auto; max-width: 100%; transform: translateX(-50%); }
+.sprite { width: 220px; height: auto; image-rendering: pixelated; justify-self: center; filter: none; transition: transform 160ms ease; }
+.caretaker { transform: scaleX(-1); } /* face right */
+.actions { display: flex; gap: .25rem; justify-content: center; padding-top: .2rem; padding-bottom: 0; align-items: center; min-height: 32px; }
+.actions button { background: var(--gb-dark); border: 2px solid var(--gb-border); color: var(--gb-bg); padding: .2rem .5rem; border-radius: .2rem; font-size: .8rem; line-height: 1; }
+.actions button.secondary { background: rgba(31,47,22,.6); color: var(--gb-bg); }
+.actions .hint { color: var(--text); opacity: .7; font-size: .75rem; }
+
+.text-box { background: rgba(31,47,22,.2); border-top: 3px solid var(--gb-border); padding: .75rem; height: 220px; box-sizing: border-box; }
+.story-box { background: rgba(31,47,22,.18); border-top: 3px solid var(--gb-border); padding: .6rem .75rem; height: 96px; overflow: hidden; }
+.story { display: flex; justify-content: space-between; align-items: baseline; color: var(--text); }
+.story-text { font-weight: 600; }
+.story-suggestion { opacity: .75; font-size: .85rem; }
+.story-result { margin-top: .25rem; color: var(--text); opacity: .9; font-size: .9rem; }
+.log { display: grid; gap: .3rem; height: 100%; overflow: auto; }
+.log-entry, .log-empty { color: var(--text); }
+
+/* Animations */
+@keyframes animFeed {
+  0% { transform: translateY(0); }
+  30% { transform: translateY(-6px); }
+  60% { transform: translateY(0); }
+  100% { transform: translateY(-3px); }
+}
+@keyframes animPlay {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
+  75% { transform: rotate(-2deg); }
+}
+@keyframes animRest {
+  0% { filter: brightness(1); }
+  50% { filter: brightness(0.85); }
+  100% { filter: brightness(1); }
+}
+.anim-feed { animation: animFeed 600ms ease-in-out; }
+.anim-play { animation: animPlay 600ms ease-in-out; }
+.anim-rest { animation: animRest 800ms ease-in-out; }
+@keyframes animDeath {
+  0% { filter: grayscale(0) brightness(1); transform: translateY(0) scale(1); opacity: 1; }
+  40% { filter: grayscale(0.4) brightness(0.9); transform: translateY(-6px) scale(0.98); }
+  70% { filter: grayscale(0.8) brightness(0.8); transform: translateY(2px) scale(0.96); opacity: 0.7; }
+  100% { filter: grayscale(1) brightness(0.7); transform: translateY(10px) scale(0.94); opacity: 0.35; }
+}
+.anim-death { animation: animDeath 1000ms ease-in-out forwards; }
+
+/* Mood states */
+.mood-happy { filter: none; }
+.mood-tired { filter: none; }
+.mood-hungry { filter: none; }
+
+@media (max-width: 780px) {
+  .hud { grid-template-columns: 1fr; }
+  .stage { grid-template-rows: 60% auto; }
+  .arena-battle { height: 100%; }
+  .caretaker-slot .sprite { height: 65%; max-width: 100%; left: 50%; transform: translateX(-50%) scaleX(-1); }
+  .pet-slot .sprite { height: 30%; max-width: 100%; left: 50%; transform: translateX(-50%); }
+  .caretaker-slot .base { width: 34%; height: 9%; }
+  .base { width: 40%; height: 10%; }
+}
+
+/* Removed old Scene styles to avoid conflicts */
+
+/* Start overlay */
+.overlay { position: absolute; inset: 0; background: rgba(199,211,140,0.85); display: grid; place-items: center; z-index: 5; }
+.start-box { background: rgba(31,47,22,.2); border: 4px solid var(--gb-border); padding: 1rem; width: 90%; max-width: 520px; border-radius: .5rem; box-shadow: inset 0 0 0 1px var(--gb-dark); }
+.start-title { color: var(--text); font-weight: 800; font-size: 1.2rem; margin-bottom: .75rem; text-align: center; }
+.fields { display: grid; grid-template-columns: 1fr; gap: .6rem; margin-bottom: .8rem; }
+.fields label { color: var(--text); display: grid; gap: .3rem; }
+.fields input { background: var(--gb-bg); border: 2px solid var(--gb-border); color: var(--text); padding: .45rem .6rem; border-radius: .25rem; }
+.start-box .primary { background: var(--gb-dark); border: 2px solid var(--gb-border); color: var(--gb-bg); padding: .5rem .8rem; width: 100%; border-radius: .3rem; font-weight: 700; }
+.start-box .hint { color: var(--text); opacity: .75; text-align: center; margin-top: .4rem; }
+
+/* Game Over overrides */
+.gameover-title { color: var(--text); }
+.gameover-box .primary { margin-top: .6rem; }

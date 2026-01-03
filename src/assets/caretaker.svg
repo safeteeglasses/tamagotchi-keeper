@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Game Boy DMG palette -->
+  <rect width="64" height="64" fill="#c7d38c"/>
+  <g fill="#1f2f16" shape-rendering="crispEdges">
+    <!-- head -->
+    <rect x="26" y="12" width="12" height="12"/>
+    <!-- eyes/mouth -->
+    <rect x="29" y="15" width="2" height="2" fill="#0e160b"/>
+    <rect x="33" y="15" width="2" height="2" fill="#0e160b"/>
+    <rect x="29" y="19" width="6" height="2" fill="#0e160b"/>
+    <!-- torso -->
+    <rect x="24" y="24" width="16" height="14"/>
+    <!-- arms -->
+    <rect x="16" y="26" width="8" height="6"/>
+    <rect x="40" y="26" width="8" height="6"/>
+    <!-- legs -->
+    <rect x="24" y="38" width="6" height="12"/>
+    <rect x="34" y="38" width="6" height="12"/>
+  </g>
+</svg>

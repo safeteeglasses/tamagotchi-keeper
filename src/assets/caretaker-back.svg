@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
+  <!-- DMG palette: screen bg #c7d38c, dark #1f2f16, border #7d8f4d -->
+  <defs>
+    <linearGradient id="shade" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#1f2f16" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#1f2f16" stop-opacity="0.6"/>
+    </linearGradient>
+  </defs>
+  <rect width="96" height="96" fill="none"/>
+  <!-- Simple pixel-back view: hat + backpack + body, facing up/right -->
+  <!-- Hat back brim -->
+  <rect x="34" y="14" width="28" height="8" fill="#1f2f16"/>
+  <!-- Hat crown -->
+  <rect x="40" y="8" width="16" height="10" fill="#1f2f16" opacity="0.85"/>
+  <!-- Head back -->
+  <rect x="38" y="22" width="20" height="16" fill="#1f2f16"/>
+  <!-- Backpack body -->
+  <rect x="34" y="40" width="28" height="28" fill="#1f2f16"/>
+  <!-- Backpack flap -->
+  <rect x="36" y="40" width="24" height="10" fill="#7d8f4d"/>
+  <!-- Shoulder straps -->
+  <rect x="32" y="38" width="6" height="24" fill="#7d8f4d"/>
+  <rect x="58" y="38" width="6" height="24" fill="#7d8f4d"/>
+  <!-- Body lower -->
+  <rect x="36" y="68" width="24" height="10" fill="#1f2f16"/>
+  <!-- Legs (angled to right) -->
+  <rect x="40" y="78" width="10" height="12" fill="#1f2f16"/>
+  <rect x="54" y="80" width="10" height="12" fill="#1f2f16"/>
+
+  <!-- Right arm holding item -->
+  <!-- Upper arm -->
+  <rect x="60" y="48" width="12" height="8" fill="#1f2f16"/>
+  <!-- Forearm angled outward -->
+  <rect x="68" y="54" width="10" height="10" fill="#1f2f16"/>
+  <!-- Hand (small block) -->
+  <rect x="76" y="60" width="6" height="6" fill="#1f2f16"/>
+
+  <!-- Item: Tamagotchi handheld (oval/rounded) -->
+  <!-- Body -->
+  <rect x="78" y="56" width="12" height="16" rx="6" ry="6" fill="#7d8f4d"/>
+  <!-- Outline -->
+  <rect x="78" y="56" width="12" height="16" rx="6" ry="6" fill="none" stroke="#1f2f16" stroke-width="2"/>
+  <!-- Screen -->
+  <rect x="80" y="60" width="8" height="6" fill="#1f2f16" opacity="0.6"/>
+  <!-- Buttons -->
+  <rect x="81" y="68" width="2" height="2" fill="#1f2f16"/>
+  <rect x="85" y="68" width="2" height="2" fill="#1f2f16"/>
+  <!-- Simple shading -->
+  <rect x="34" y="40" width="28" height="28" fill="url(#shade)" opacity="0.35"/>
+  <!-- Minimal outline accents -->
+  <rect x="34" y="40" width="28" height="2" fill="#7d8f4d"/>
+  <rect x="36" y="68" width="24" height="2" fill="#7d8f4d"/>
+  <!-- Device accent -->
+  <rect x="80" y="59" width="8" height="1" fill="#7d8f4d"/>
+</svg>
